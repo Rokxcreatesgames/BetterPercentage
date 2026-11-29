@@ -1,7 +1,7 @@
 ﻿{
     "geode": "6.1.0",
     "gd": {
-        "win": ">=2.2091"
+        "win": "2.2091"
     },
     "id": "rokx.betterpercentage",
     "name": "Better Percentage",
@@ -43,4 +43,5 @@
         }
     }
 }
+
 
