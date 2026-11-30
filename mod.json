@@ -9,59 +9,15 @@
     "developer":  "rokxcreatesgames",
     "description":  "Customize Geometry Dash\u0027s progress percentage with precision, colors, opacity and gradients.",
     "settings":  {
-                     "decimal-places":  {
-                                            "name":  "Decimal Places",
-                                            "description":  "Number of digits displayed after the decimal point.",
-                                            "type":  "int",
-                                            "default":  3,
-                                            "min":  0,
-                                            "max":  20,
-                                            "control":  {
-                                                            "slider":  true,
-                                                            "slider-step":  1,
-                                                            "input":  true
-                                                        }
-                                        },
                      "gradient-enabled":  {
-                                              "name":  "Enable Gradient",
+                                              "name":  "Enable Normal Gradient",
                                               "description":  "Use a two-color gradient for the percentage.",
                                               "type":  "bool",
                                               "default":  true
                                           },
-                     "gradient-start":  {
-                                            "default":  "#00e5ff",
-                                            "description":  "Color stop for the percentage gradient.",
-                                            "name":  "Gradient Color 1",
-                                            "type":  "rgb"
-                                        },
-                     "gradient-end":  {
-                                          "default":  "#a000ff",
-                                          "description":  "Color stop for the percentage gradient.",
-                                          "name":  "Gradient Color 5",
-                                          "type":  "rgb"
-                                      },
-                     "text-color":  {
-                                        "name":  "Solid Percentage Color",
-                                        "description":  "Color used when the gradient is disabled.",
-                                        "type":  "rgb",
-                                        "default":  "#ffffff"
-                                    },
-                     "opacity":  {
-                                     "name":  "Opacity",
-                                     "description":  "Adjust percentage transparency.",
-                                     "type":  "int",
-                                     "default":  255,
-                                     "min":  0,
-                                     "max":  255,
-                                     "control":  {
-                                                     "slider":  true,
-                                                     "slider-step":  1,
-                                                     "input":  true
-                                                 }
-                                 },
                      "gradient-spots":  {
                                             "default":  2,
-                                            "name":  "Gradient Spots",
+                                            "name":  "Normal Gradient Spots",
                                             "description":  "Choose between 2 and 5 gradient colors.",
                                             "min":  2,
                                             "type":  "int",
@@ -72,24 +28,36 @@
                                                             "slider":  true
                                                         }
                                         },
+                     "gradient-start":  {
+                                            "default":  "#00e5ff",
+                                            "description":  "Color stop for the percentage gradient.",
+                                            "name":  "Normal Gradient Color 1",
+                                            "type":  "rgb"
+                                        },
                      "gradient-middle-1":  {
                                                "default":  "#40a0ff",
                                                "description":  "Color stop for the percentage gradient.",
-                                               "name":  "Gradient Color 2",
+                                               "name":  "Normal Gradient Color 2",
                                                "type":  "rgb"
                                            },
                      "gradient-middle-2":  {
                                                "default":  "#a040ff",
                                                "description":  "Color stop for the percentage gradient.",
-                                               "name":  "Gradient Color 3",
+                                               "name":  "Normal Gradient Color 3",
                                                "type":  "rgb"
                                            },
                      "gradient-middle-3":  {
                                                "default":  "#d040ff",
                                                "description":  "Color stop for the percentage gradient.",
-                                               "name":  "Gradient Color 4",
+                                               "name":  "Normal Gradient Color 4",
                                                "type":  "rgb"
                                            },
+                     "gradient-end":  {
+                                          "default":  "#a000ff",
+                                          "description":  "Color stop for the percentage gradient.",
+                                          "name":  "Normal Gradient Color 5",
+                                          "type":  "rgb"
+                                      },
                      "best-percentage-enabled":  {
                                                      "default":  true,
                                                      "description":  "Highlight progress when you surpass your previous best.",
@@ -126,6 +94,38 @@
                                                    "type":  "rgb",
                                                    "default":  "#9b36ff"
                                                },
+                     "decimal-places":  {
+                                            "name":  "Decimal Places",
+                                            "description":  "Number of digits displayed after the decimal point.",
+                                            "type":  "int",
+                                            "default":  3,
+                                            "min":  0,
+                                            "max":  20,
+                                            "control":  {
+                                                            "slider":  true,
+                                                            "slider-step":  1,
+                                                            "input":  true
+                                                        }
+                                        },
+                     "text-color":  {
+                                        "name":  "Solid Percentage Color",
+                                        "description":  "Color used when the gradient is disabled.",
+                                        "type":  "rgb",
+                                        "default":  "#ffffff"
+                                    },
+                     "opacity":  {
+                                     "name":  "Opacity",
+                                     "description":  "Adjust percentage transparency.",
+                                     "type":  "int",
+                                     "default":  255,
+                                     "min":  0,
+                                     "max":  255,
+                                     "control":  {
+                                                     "slider":  true,
+                                                     "slider-step":  1,
+                                                     "input":  true
+                                                 }
+                                 },
                      "open-settings":  {
                                            "name":  "Open Settings",
                                            "description":  "Change the key used to open Better Percentage settings.",
