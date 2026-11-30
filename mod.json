@@ -1,4 +1,4 @@
-{
+﻿{
     "geode":  "6.1.0",
     "gd":  {
                "win":  "2.2091"
@@ -14,7 +14,7 @@
                                             "description":  "Number of digits displayed after the decimal point.",
                                             "type":  "int",
                                             "default":  3,
-                                            "min":  3,
+                                            "min":  0,
                                             "max":  20,
                                             "control":  {
                                                             "slider":  true,
@@ -29,16 +29,16 @@
                                               "default":  true
                                           },
                      "gradient-start":  {
-                                            "name":  "Gradient Start",
-                                            "description":  "First gradient color.",
-                                            "type":  "rgb",
-                                            "default":  "#00e5ff"
+                                            "default":  "#00e5ff",
+                                            "description":  "Color stop for the percentage gradient.",
+                                            "name":  "Gradient Color 1",
+                                            "type":  "rgb"
                                         },
                      "gradient-end":  {
-                                          "name":  "Gradient End",
-                                          "description":  "Second gradient color.",
-                                          "type":  "rgb",
-                                          "default":  "#a000ff"
+                                          "default":  "#a000ff",
+                                          "description":  "Color stop for the percentage gradient.",
+                                          "name":  "Gradient Color 5",
+                                          "type":  "rgb"
                                       },
                      "text-color":  {
                                         "name":  "Solid Percentage Color",
@@ -64,7 +64,50 @@
                                            "description":  "Open Better Percentage settings in-game.",
                                            "type":  "keybind",
                                            "default":  "F9"
-                                       }
+                                       },
+                     "gradient-spots":  {
+                                            "default":  2,
+                                            "name":  "Gradient Spots",
+                                            "description":  "Choose between 2 and 5 gradient colors.",
+                                            "min":  2,
+                                            "type":  "int",
+                                            "max":  5,
+                                            "control":  {
+                                                            "input":  true,
+                                                            "slider-step":  1,
+                                                            "slider":  true
+                                                        }
+                                        },
+                     "gradient-middle-1":  {
+                                               "default":  "#40a0ff",
+                                               "description":  "Color stop for the percentage gradient.",
+                                               "name":  "Gradient Color 2",
+                                               "type":  "rgb"
+                                           },
+                     "gradient-middle-2":  {
+                                               "default":  "#a040ff",
+                                               "description":  "Color stop for the percentage gradient.",
+                                               "name":  "Gradient Color 3",
+                                               "type":  "rgb"
+                                           },
+                     "gradient-middle-3":  {
+                                               "default":  "#d040ff",
+                                               "description":  "Color stop for the percentage gradient.",
+                                               "name":  "Gradient Color 4",
+                                               "type":  "rgb"
+                                           },
+                     "best-percentage-enabled":  {
+                                                     "default":  true,
+                                                     "description":  "Highlight progress when you surpass your previous best.",
+                                                     "name":  "Change Color When New Best",
+                                                     "type":  "bool"
+                                                 },
+                     "best-percentage-color":  {
+                                                   "default":  "#ffd700",
+                                                   "description":  "Color used after reaching a new best percentage.",
+                                                   "name":  "New Best Color",
+                                                   "type":  "rgb"
+                                               }
                  },
     "resources":  {
                       "sprites":  [

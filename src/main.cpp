@@ -1,17 +1,42 @@
-#include <Geode/Geode.hpp>
+﻿#include <Geode/Geode.hpp>
 #include <Geode/modify/PlayLayer.hpp>
 #include <Geode/ui/GeodeUI.hpp>
 #include <Geode/loader/SettingV3.hpp>
 #include <algorithm>
+#include <cmath>
+#include <vector>
+#include <string>
 
 using namespace geode::prelude;
 
 static ccColor3B interpolateColor(ccColor3B a, ccColor3B b, float t) {
+    t = std::clamp(t, 0.0f, 1.0f);
+
     return {
-        static_cast<GLubyte>(a.r + (b.r - a.r) * t),
-        static_cast<GLubyte>(a.g + (b.g - a.g) * t),
-        static_cast<GLubyte>(a.b + (b.b - a.b) * t)
+        static_cast<GLubyte>(a.r + (static_cast<float>(b.r) - a.r) * t),
+        static_cast<GLubyte>(a.g + (static_cast<float>(b.g) - a.g) * t),
+        static_cast<GLubyte>(a.b + (static_cast<float>(b.b) - a.b) * t)
     };
+}
+
+static ccColor3B sampleGradient(
+    std::vector<ccColor3B> const& colors,
+    float position
+) {
+    if (colors.empty()) return {255, 255, 255};
+    if (colors.size() == 1) return colors.front();
+
+    position = std::clamp(position, 0.0f, 1.0f);
+
+    float scaled = position * static_cast<float>(colors.size() - 1);
+    size_t index = static_cast<size_t>(scaled);
+
+    if (index >= colors.size() - 1) {
+        return colors.back();
+    }
+
+    float local = scaled - static_cast<float>(index);
+    return interpolateColor(colors[index], colors[index + 1], local);
 }
 
 class $modify(BetterPercentagePlayLayer, PlayLayer) {
@@ -24,7 +49,7 @@ class $modify(BetterPercentagePlayLayer, PlayLayer) {
 
         int decimals = std::clamp(
             static_cast<int>(mod->getSettingValue<int64_t>("decimal-places")),
-            3, 20
+            0, 20
         );
 
         float percentage = std::clamp(getCurrentPercent(), 0.0f, 100.0f);
@@ -39,16 +64,42 @@ class $modify(BetterPercentagePlayLayer, PlayLayer) {
         m_percentageLabel->setString(formatted.c_str());
         m_percentageLabel->setOpacity(static_cast<GLubyte>(opacity));
 
-        if (!mod->getSettingValue<bool>("gradient-enabled")) {
-            m_percentageLabel->setCascadeColorEnabled(true);
-            m_percentageLabel->setColor(
-                mod->getSettingValue<ccColor3B>("text-color")
+        // Track the best percentage separately for each level.
+        static int trackedLevelID = -1;
+        static float previousBest = 0.0f;
+        static float sessionBest = 0.0f;
+        static float lastPercentage = 0.0f;
+
+        int levelID = m_level ? m_level->m_levelID : 0;
+
+        if (levelID != trackedLevelID) {
+            trackedLevelID = levelID;
+            previousBest = mod->getSavedValue<float>(
+                fmt::format("best-percentage-{}", levelID),
+                0.0f
             );
-            return;
+            sessionBest = 0.0f;
+            lastPercentage = 0.0f;
         }
 
-        auto startColor = mod->getSettingValue<ccColor3B>("gradient-start");
-        auto endColor = mod->getSettingValue<ccColor3B>("gradient-end");
+        // Detect a restart after dying or restarting the level.
+        if (percentage < 1.0f && lastPercentage > 1.0f) {
+            sessionBest = 0.0f;
+        }
+
+        lastPercentage = percentage;
+        sessionBest = std::max(sessionBest, percentage);
+
+        if (sessionBest > previousBest) {
+            mod->setSavedValue<float>(
+                fmt::format("best-percentage-{}", levelID),
+                sessionBest
+            );
+        }
+
+        bool isNewBest = sessionBest > previousBest + 0.0001f;
+        bool bestColorEnabled =
+            mod->getSettingValue<bool>("best-percentage-enabled");
 
         m_percentageLabel->setCascadeColorEnabled(false);
 
@@ -57,15 +108,60 @@ class $modify(BetterPercentagePlayLayer, PlayLayer) {
 
         unsigned int count = children->count();
 
+        if (bestColorEnabled && isNewBest) {
+            auto color = mod->getSettingValue<ccColor3B>(
+                "best-percentage-color"
+            );
+
+            for (unsigned int i = 0; i < count; i++) {
+                auto glyph = typeinfo_cast<CCSprite*>(
+                    children->objectAtIndex(i)
+                );
+                if (!glyph) continue;
+
+                glyph->setColor(color);
+                glyph->setOpacity(static_cast<GLubyte>(opacity));
+            }
+            return;
+        }
+
+        if (!mod->getSettingValue<bool>("gradient-enabled")) {
+            m_percentageLabel->setCascadeColorEnabled(true);
+            m_percentageLabel->setColor(
+                mod->getSettingValue<ccColor3B>("text-color")
+            );
+            return;
+        }
+
+        std::vector<ccColor3B> colors = {
+            mod->getSettingValue<ccColor3B>("gradient-start"),
+            mod->getSettingValue<ccColor3B>("gradient-middle-1"),
+            mod->getSettingValue<ccColor3B>("gradient-middle-2"),
+            mod->getSettingValue<ccColor3B>("gradient-middle-3"),
+            mod->getSettingValue<ccColor3B>("gradient-end")
+        };
+
+        int spots = std::clamp(
+            static_cast<int>(
+                mod->getSettingValue<int64_t>("gradient-spots")
+            ),
+            2, 5
+        );
+
+        colors.resize(static_cast<size_t>(spots));
+
         for (unsigned int i = 0; i < count; i++) {
-            auto glyph = typeinfo_cast<CCSprite*>(children->objectAtIndex(i));
+            auto glyph = typeinfo_cast<CCSprite*>(
+                children->objectAtIndex(i)
+            );
             if (!glyph) continue;
 
-            float t = count <= 1
+            float position = count <= 1
                 ? 0.0f
-                : static_cast<float>(i) / static_cast<float>(count - 1);
+                : static_cast<float>(i) /
+                  static_cast<float>(count - 1);
 
-            glyph->setColor(interpolateColor(startColor, endColor, t));
+            glyph->setColor(sampleGradient(colors, position));
             glyph->setOpacity(static_cast<GLubyte>(opacity));
         }
     }
