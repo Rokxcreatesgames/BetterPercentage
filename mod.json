@@ -1,63 +1,68 @@
 {
-    "geode": "6.1.0",
-    "gd": {
-        "win": "2.2091"
-    },
-    "id": "rokx.betterpercentage",
-    "name": "Better Percentage",
-    "version": "v1.0.0",
-    "developer": "rokxcreatesgames",
-    "description": "Customize Geometry Dash's progress percentage with precision, colors, opacity and gradients.",
-    "settings": {
-        "decimal-places": {
-            "name": "Decimal Places",
-            "description": "Number of digits displayed after the decimal point.",
-            "type": "int",
-            "default": 3,
-            "min": 3,
-            "max": 20,
-            "control": {
-                "slider": true,
-                "slider-step": 1,
-                "input": true
-            }
-        },
-        "gradient-enabled": {
-            "name": "Enable Gradient",
-            "description": "Use a two-color gradient for the percentage.",
-            "type": "bool",
-            "default": true
-        },
-        "gradient-start": {
-            "name": "Gradient Start",
-            "description": "First gradient color.",
-            "type": "rgb",
-            "default": "#00e5ff"
-        },
-        "gradient-end": {
-            "name": "Gradient End",
-            "description": "Second gradient color.",
-            "type": "rgb",
-            "default": "#a000ff"
-        },
-        "text-color": {
-            "name": "Solid Percentage Color",
-            "description": "Color used when the gradient is disabled.",
-            "type": "rgb",
-            "default": "#ffffff"
-        },
-        "opacity": {
-            "name": "Opacity",
-            "description": "Adjust percentage transparency.",
-            "type": "int",
-            "default": 255,
-            "min": 0,
-            "max": 255,
-            "control": {
-                "slider": true,
-                "slider-step": 1,
-                "input": true
-            }
-        }
-    }
+    "geode":  "6.1.0",
+    "gd":  {
+               "win":  "2.2091"
+           },
+    "id":  "rokx.betterpercentage",
+    "name":  "Better Percentage",
+    "version":  "v1.0.0",
+    "developer":  "rokxcreatesgames",
+    "description":  "Customize Geometry Dash\u0027s progress percentage with precision, colors, opacity and gradients.",
+    "settings":  {
+                     "decimal-places":  {
+                                            "name":  "Decimal Places",
+                                            "description":  "Number of digits displayed after the decimal point.",
+                                            "type":  "int",
+                                            "default":  3,
+                                            "min":  3,
+                                            "max":  20,
+                                            "control":  {
+                                                            "slider":  true,
+                                                            "slider-step":  1,
+                                                            "input":  true
+                                                        }
+                                        },
+                     "gradient-enabled":  {
+                                              "name":  "Enable Gradient",
+                                              "description":  "Use a two-color gradient for the percentage.",
+                                              "type":  "bool",
+                                              "default":  true
+                                          },
+                     "gradient-start":  {
+                                            "name":  "Gradient Start",
+                                            "description":  "First gradient color.",
+                                            "type":  "rgb",
+                                            "default":  "#00e5ff"
+                                        },
+                     "gradient-end":  {
+                                          "name":  "Gradient End",
+                                          "description":  "Second gradient color.",
+                                          "type":  "rgb",
+                                          "default":  "#a000ff"
+                                      },
+                     "text-color":  {
+                                        "name":  "Solid Percentage Color",
+                                        "description":  "Color used when the gradient is disabled.",
+                                        "type":  "rgb",
+                                        "default":  "#ffffff"
+                                    },
+                     "opacity":  {
+                                     "name":  "Opacity",
+                                     "description":  "Adjust percentage transparency.",
+                                     "type":  "int",
+                                     "default":  255,
+                                     "min":  0,
+                                     "max":  255,
+                                     "control":  {
+                                                     "slider":  true,
+                                                     "slider-step":  1,
+                                                     "input":  true
+                                                 }
+                                 }
+                 },
+    "resources":  {
+                      "sprites":  [
+                                      "resources/logo.png"
+                                  ]
+                  }
 }

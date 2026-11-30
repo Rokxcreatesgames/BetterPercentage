@@ -77,16 +77,25 @@ class $modify(BetterPercentagePauseLayer, PauseLayer) {
     void customSetup() {
         PauseLayer::customSetup();
 
-        auto label = CCLabelBMFont::create("BP", "bigFont.fnt");
-        auto sprite = CircleButtonSprite::create(
-            label,
-            CircleBaseColor::Pink,
-            CircleBaseSize::Small
-        );
+        auto menu = this->getChildByID("right-button-menu");
+
+        if (!menu) {
+            log::warn("Better Percentage: right-button-menu not found");
+            return;
+        }
+
+        auto sprite = CCSprite::create("logo.png"_spr);
 
         if (!sprite) {
-            log::warn("Better Percentage: Failed to create button sprite");
+            log::error("Better Percentage: Could not load logo.png");
             return;
+        }
+
+        // Keep the logo at a sensible menu-item size.
+        auto imageSize = sprite->getContentSize();
+
+        if (imageSize.height > 0.f) {
+            sprite->setScale(32.f / imageSize.height);
         }
 
         auto button = CCMenuItemSpriteExtra::create(
@@ -96,30 +105,17 @@ class $modify(BetterPercentagePauseLayer, PauseLayer) {
         );
 
         if (!button) {
-            log::warn("Better Percentage: Failed to create pause button");
+            log::error("Better Percentage: Could not create image button");
             return;
         }
 
         button->setID("rokx-betterpercentage-button");
 
-        if (auto menu = this->getChildByID("right-button-menu")) {
-            menu->addChild(button);
-            menu->updateLayout();
-            log::info("Better Percentage: Added button to right-button-menu");
-        } else {
-            auto fallbackMenu = CCMenu::create();
-            fallbackMenu->setID("rokx-betterpercentage-menu");
-            fallbackMenu->addChild(button);
+        // Let the existing menu layout position the button.
+        menu->addChild(button);
+        menu->updateLayout();
 
-            auto winSize = CCDirector::sharedDirector()->getWinSize();
-            fallbackMenu->setPosition({
-                winSize.width - 35.0f,
-                winSize.height / 2.0f - 90.0f
-            });
-
-            this->addChild(fallbackMenu, 100);
-            log::info("Better Percentage: Added fallback pause button");
-        }
+        log::info("Better Percentage: Logo button added to pause menu");
     }
 
     void onBetterPercentage(CCObject*) {
