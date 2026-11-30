@@ -1,4 +1,4 @@
-﻿# Better Percentage
+﻿Better Percentage
 
 Customize your Geometry Dash progress percentage!
 
