@@ -59,12 +59,6 @@
                                                      "input":  true
                                                  }
                                  },
-                     "open-settings":  {
-                                           "name":  "Open Settings",
-                                           "description":  "Open Better Percentage settings in-game.",
-                                           "type":  "keybind",
-                                           "default":  "F9"
-                                       },
                      "gradient-spots":  {
                                             "default":  2,
                                             "name":  "Gradient Spots",
@@ -131,7 +125,13 @@
                                                    "description":  "Independent New Best gradient color stop 5.",
                                                    "type":  "rgb",
                                                    "default":  "#9b36ff"
-                                               }
+                                               },
+                     "open-settings":  {
+                                           "name":  "Open Settings",
+                                           "description":  "Change the key used to open Better Percentage settings.",
+                                           "type":  "keybind",
+                                           "default":  "F9"
+                                       }
                  },
     "resources":  {
                       "sprites":  [
