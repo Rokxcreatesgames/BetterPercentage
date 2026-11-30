@@ -77,25 +77,21 @@ class $modify(BetterPercentagePauseLayer, PauseLayer) {
     void customSetup() {
         PauseLayer::customSetup();
 
-        auto menu = this->getChildByID("right-button-menu");
-
-        if (!menu) {
-            log::warn("Better Percentage: right-button-menu not found");
-            return;
-        }
-
         auto sprite = CCSprite::create("logo.png"_spr);
 
         if (!sprite) {
-            log::error("Better Percentage: Could not load logo.png");
+            log::error("Better Percentage: Failed to load logo.png");
             return;
         }
 
-        // Keep the logo at a sensible menu-item size.
-        auto imageSize = sprite->getContentSize();
+        auto winSize = CCDirector::sharedDirector()->getWinSize();
 
-        if (imageSize.height > 0.f) {
-            sprite->setScale(32.f / imageSize.height);
+        // Scale the logo relative to the screen height.
+        float targetHeight = winSize.height * 0.045f;
+        float imageHeight = sprite->getContentSize().height;
+
+        if (imageHeight > 0.f) {
+            sprite->setScale(targetHeight / imageHeight);
         }
 
         auto button = CCMenuItemSpriteExtra::create(
@@ -105,17 +101,33 @@ class $modify(BetterPercentagePauseLayer, PauseLayer) {
         );
 
         if (!button) {
-            log::error("Better Percentage: Could not create image button");
+            log::error("Better Percentage: Failed to create button");
             return;
         }
 
         button->setID("rokx-betterpercentage-button");
 
-        // Let the existing menu layout position the button.
-        menu->addChild(button);
-        menu->updateLayout();
+        auto menu = this->getChildByID("right-button-menu");
 
-        log::info("Better Percentage: Logo button added to pause menu");
+        if (menu) {
+            menu->addChild(button);
+            menu->updateLayout();
+            log::info("Better Percentage: Added logo to right-button-menu");
+        } else {
+            // Responsive fallback when the expected menu ID is absent.
+            auto fallback = CCMenu::create();
+            fallback->setID("rokx-betterpercentage-menu");
+            fallback->addChild(button);
+
+            fallback->setPosition({
+                winSize.width * 0.95f,
+                winSize.height * 0.375f
+            });
+
+            this->addChild(fallback, 100);
+
+            log::info("Better Percentage: Added responsive logo button");
+        }
     }
 
     void onBetterPercentage(CCObject*) {
