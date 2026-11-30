@@ -102,11 +102,35 @@
                                                      "name":  "Change Color When New Best",
                                                      "type":  "bool"
                                                  },
-                     "best-percentage-color":  {
-                                                   "default":  "#ffd700",
-                                                   "description":  "Color used after reaching a new best percentage.",
-                                                   "name":  "New Best Color",
-                                                   "type":  "rgb"
+                     "best-gradient-color-1":  {
+                                                   "name":  "New Best Gradient Color 1",
+                                                   "description":  "Independent New Best gradient color stop 1.",
+                                                   "type":  "rgb",
+                                                   "default":  "#ffd700"
+                                               },
+                     "best-gradient-color-2":  {
+                                                   "name":  "New Best Gradient Color 2",
+                                                   "description":  "Independent New Best gradient color stop 2.",
+                                                   "type":  "rgb",
+                                                   "default":  "#ff9f1c"
+                                               },
+                     "best-gradient-color-3":  {
+                                                   "name":  "New Best Gradient Color 3",
+                                                   "description":  "Independent New Best gradient color stop 3.",
+                                                   "type":  "rgb",
+                                                   "default":  "#ff5a36"
+                                               },
+                     "best-gradient-color-4":  {
+                                                   "name":  "New Best Gradient Color 4",
+                                                   "description":  "Independent New Best gradient color stop 4.",
+                                                   "type":  "rgb",
+                                                   "default":  "#e52e71"
+                                               },
+                     "best-gradient-color-5":  {
+                                                   "name":  "New Best Gradient Color 5",
+                                                   "description":  "Independent New Best gradient color stop 5.",
+                                                   "type":  "rgb",
+                                                   "default":  "#9b36ff"
                                                }
                  },
     "resources":  {

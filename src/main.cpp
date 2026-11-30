@@ -1,4 +1,4 @@
-﻿#include <Geode/Geode.hpp>
+#include <Geode/Geode.hpp>
 #include <Geode/modify/PlayLayer.hpp>
 #include <Geode/ui/GeodeUI.hpp>
 #include <Geode/loader/SettingV3.hpp>
@@ -31,12 +31,30 @@ static ccColor3B sampleGradient(
     float scaled = position * static_cast<float>(colors.size() - 1);
     size_t index = static_cast<size_t>(scaled);
 
-    if (index >= colors.size() - 1) {
-        return colors.back();
-    }
+    if (index >= colors.size() - 1) return colors.back();
 
     float local = scaled - static_cast<float>(index);
     return interpolateColor(colors[index], colors[index + 1], local);
+}
+
+static std::vector<ccColor3B> getNormalGradient(Mod* mod) {
+    return {
+        mod->getSettingValue<ccColor3B>("gradient-start"),
+        mod->getSettingValue<ccColor3B>("gradient-middle-1"),
+        mod->getSettingValue<ccColor3B>("gradient-middle-2"),
+        mod->getSettingValue<ccColor3B>("gradient-middle-3"),
+        mod->getSettingValue<ccColor3B>("gradient-end")
+    };
+}
+
+static std::vector<ccColor3B> getBestGradient(Mod* mod) {
+    return {
+        mod->getSettingValue<ccColor3B>("best-gradient-color-1"),
+        mod->getSettingValue<ccColor3B>("best-gradient-color-2"),
+        mod->getSettingValue<ccColor3B>("best-gradient-color-3"),
+        mod->getSettingValue<ccColor3B>("best-gradient-color-4"),
+        mod->getSettingValue<ccColor3B>("best-gradient-color-5")
+    };
 }
 
 class $modify(BetterPercentagePlayLayer, PlayLayer) {
@@ -60,11 +78,9 @@ class $modify(BetterPercentagePlayLayer, PlayLayer) {
         );
 
         auto formatted = fmt::format("{:.{}f}%", percentage, decimals);
-
         m_percentageLabel->setString(formatted.c_str());
         m_percentageLabel->setOpacity(static_cast<GLubyte>(opacity));
 
-        // Track the best percentage separately for each level.
         static int trackedLevelID = -1;
         static float previousBest = 0.0f;
         static float sessionBest = 0.0f;
@@ -82,7 +98,6 @@ class $modify(BetterPercentagePlayLayer, PlayLayer) {
             lastPercentage = 0.0f;
         }
 
-        // Detect a restart after dying or restarting the level.
         if (percentage < 1.0f && lastPercentage > 1.0f) {
             sessionBest = 0.0f;
         }
@@ -108,10 +123,9 @@ class $modify(BetterPercentagePlayLayer, PlayLayer) {
 
         unsigned int count = children->count();
 
+        // NEW BEST: use its own five-color gradient.
         if (bestColorEnabled && isNewBest) {
-            auto color = mod->getSettingValue<ccColor3B>(
-                "best-percentage-color"
-            );
+            auto colors = getBestGradient(mod);
 
             for (unsigned int i = 0; i < count; i++) {
                 auto glyph = typeinfo_cast<CCSprite*>(
@@ -119,12 +133,18 @@ class $modify(BetterPercentagePlayLayer, PlayLayer) {
                 );
                 if (!glyph) continue;
 
-                glyph->setColor(color);
+                float position = count <= 1
+                    ? 0.0f
+                    : static_cast<float>(i) /
+                      static_cast<float>(count - 1);
+
+                glyph->setColor(sampleGradient(colors, position));
                 glyph->setOpacity(static_cast<GLubyte>(opacity));
             }
             return;
         }
 
+        // NORMAL SOLID COLOR.
         if (!mod->getSettingValue<bool>("gradient-enabled")) {
             m_percentageLabel->setCascadeColorEnabled(true);
             m_percentageLabel->setColor(
@@ -133,13 +153,8 @@ class $modify(BetterPercentagePlayLayer, PlayLayer) {
             return;
         }
 
-        std::vector<ccColor3B> colors = {
-            mod->getSettingValue<ccColor3B>("gradient-start"),
-            mod->getSettingValue<ccColor3B>("gradient-middle-1"),
-            mod->getSettingValue<ccColor3B>("gradient-middle-2"),
-            mod->getSettingValue<ccColor3B>("gradient-middle-3"),
-            mod->getSettingValue<ccColor3B>("gradient-end")
-        };
+        // NORMAL GRADIENT: separate colors and separate spot selector.
+        auto colors = getNormalGradient(mod);
 
         int spots = std::clamp(
             static_cast<int>(
