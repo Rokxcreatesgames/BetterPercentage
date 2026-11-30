@@ -1,9 +1,7 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/PlayLayer.hpp>
-#include <Geode/modify/PauseLayer.hpp>
 #include <Geode/ui/GeodeUI.hpp>
-#include <Geode/ui/BasedButtonSprite.hpp>
-
+#include <Geode/loader/SettingV3.hpp>
 #include <algorithm>
 
 using namespace geode::prelude;
@@ -73,68 +71,15 @@ class $modify(BetterPercentagePlayLayer, PlayLayer) {
     }
 };
 
-class $modify(BetterPercentagePauseLayer, PauseLayer) {
-    void customSetup() {
-        PauseLayer::customSetup();
-
-        auto sprite = CCSprite::create("logo.png"_spr);
-
-        if (!sprite) {
-            log::error("Better Percentage: Failed to load logo.png");
-            return;
+$on_game(Loaded) {
+    listenForKeybindSettingPresses(
+        "open-settings",
+        [](Keybind const&, bool down, bool repeat, double) {
+            if (down && !repeat) {
+                openSettingsPopup(Mod::get());
+            }
         }
+    );
 
-        auto winSize = CCDirector::sharedDirector()->getWinSize();
-
-        // Scale the logo relative to the screen height.
-        float targetHeight = winSize.height * 0.045f;
-        float imageHeight = sprite->getContentSize().height;
-
-        if (imageHeight > 0.f) {
-            sprite->setScale(targetHeight / imageHeight);
-        }
-
-        auto button = CCMenuItemSpriteExtra::create(
-            sprite,
-            this,
-            menu_selector(BetterPercentagePauseLayer::onBetterPercentage)
-        );
-
-        if (!button) {
-            log::error("Better Percentage: Failed to create button");
-            return;
-        }
-
-        button->setID("rokx-betterpercentage-button");
-
-        auto menu = this->getChildByID("right-button-menu");
-
-        if (menu) {
-            menu->addChild(button);
-            menu->updateLayout();
-            log::info("Better Percentage: Added logo to right-button-menu");
-        } else {
-            // Responsive fallback when the expected menu ID is absent.
-            auto fallback = CCMenu::create();
-            fallback->setID("rokx-betterpercentage-menu");
-            fallback->addChild(button);
-
-            fallback->setPosition({
-                winSize.width * 0.95f,
-                winSize.height * 0.375f
-            });
-
-            this->addChild(fallback, 100);
-
-            log::info("Better Percentage: Added responsive logo button");
-        }
-    }
-
-    void onBetterPercentage(CCObject*) {
-        openSettingsPopup(Mod::get());
-    }
-};
-
-$on_mod(Loaded) {
-    log::info("Better Percentage loaded!");
+    log::info("Better Percentage loaded. Press F9 to open settings.");
 }

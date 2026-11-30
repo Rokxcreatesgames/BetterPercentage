@@ -58,7 +58,13 @@
                                                      "slider-step":  1,
                                                      "input":  true
                                                  }
-                                 }
+                                 },
+                     "open-settings":  {
+                                           "name":  "Open Settings",
+                                           "description":  "Open Better Percentage settings in-game.",
+                                           "type":  "keybind",
+                                           "default":  "F9"
+                                       }
                  },
     "resources":  {
                       "sprites":  [
